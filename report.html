@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slurm Efficiency Report</title>
+<style>
+  body { font-family: -apple-system, sans-serif; margin: 2rem; color: #333; }
+  h1 { font-size: 1.5rem; font-weight: 500; margin-bottom: 0.25rem; }
+  .subtitle { color: #666; font-size: 0.9rem; margin-bottom: 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .card { background: #f8f9fa; border-radius: 8px; padding: 1rem; text-align: center; }
+  .card .num { font-size: 2rem; font-weight: 500; }
+  .card .lbl { font-size: 0.8rem; color: #666; margin-top: 0.25rem; }
+  .warn { background: #fff3cd; border-left: 3px solid #f39c12; padding: 0.75rem 1rem; border-radius: 4px; margin-bottom: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { background: #f1f3f4; padding: 0.5rem 0.75rem; text-align: left; font-weight: 500; }
+  td { padding: 0.4rem 0.75rem; border-bottom: 1px solid #eee; }
+  tr:hover { background: #f8f9fa; }
+</style>
+</head>
+<body>
+<h1>Slurm Efficiency Report</h1>
+<div class="subtitle">Generated: 2026-06-03 22:20 | 50 jobs analyzed</div>
+
+<div class="grid">
+  <div class="card"><div class="num">50</div><div class="lbl">Total jobs</div></div>
+  <div class="card"><div class="num" style="color:#27ae60">32</div><div class="lbl">Completed</div></div>
+  <div class="card"><div class="num" style="color:#e74c3c">18</div><div class="lbl">Failed/Timeout</div></div>
+  <div class="card"><div class="num">0.0%</div><div class="lbl">Avg CPU efficiency</div></div>
+</div>
+
+<div class="warn">
+  32 jobs with CPU efficiency &lt; 50% —
+  6 jobs with memory efficiency &lt; 30%
+</div>
+
+<table>
+<thead>
+  <tr>
+    <th>JobID</th><th>Name</th><th>State</th><th>CPUs</th>
+    <th>CPU Eff.</th><th>ReqMem</th><th>MaxRSS</th><th>Mem Eff.</th><th>Elapsed</th>
+  </tr>
+</thead>
+<tbody>
+        <tr>
+            <td>1</td>
+            <td>gaussian</td>
+            <td>COMPLETED</td>
+            <td>4</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>52.0 GB</td>
+            <td>37.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">71.2%</td>
+            <td>05:16:05</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>gromacs</td>
+            <td>COMPLETED</td>
+            <td>26</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>58.0 GB</td>
+            <td>29.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">50.0%</td>
+            <td>11:01:03</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>python_ml</td>
+            <td>COMPLETED</td>
+            <td>20</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>63.0 GB</td>
+            <td>9.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">14.3%</td>
+            <td>23:52:42</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>python_ml</td>
+            <td>FAILED</td>
+            <td>7</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>25.0 GB</td>
+            <td>73.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">292.0%</td>
+            <td>09:14:37</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>nwchem</td>
+            <td>COMPLETED</td>
+            <td>11</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>69.0 GB</td>
+            <td>64.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">92.8%</td>
+            <td>22:04:56</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>python_ml</td>
+            <td>COMPLETED</td>
+            <td>28</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>122.0 GB</td>
+            <td>68.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">55.7%</td>
+            <td>18:42:24</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>gromacs</td>
+            <td>COMPLETED</td>
+            <td>14</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>19.0 GB</td>
+            <td>7.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">36.8%</td>
+            <td>13:51:46</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>gaussian</td>
+            <td>COMPLETED</td>
+            <td>6</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>100.0 GB</td>
+            <td>55.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">55.0%</td>
+            <td>20:26:46</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>python_ml</td>
+            <td>TIMEOUT</td>
+            <td>26</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>29.0 GB</td>
+            <td>32.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">110.3%</td>
+            <td>10:50:37</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>gaussian</td>
+            <td>COMPLETED</td>
+            <td>15</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>16.0 GB</td>
+            <td>68.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">425.0%</td>
+            <td>11:32:43</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>nwchem</td>
+            <td>COMPLETED</td>
+            <td>6</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>118.0 GB</td>
+            <td>33.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">28.0%</td>
+            <td>21:04:09</td>
+        </tr>
+        <tr>
+            <td>12</td>
+            <td>python_ml</td>
+            <td>FAILED</td>
+            <td>23</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>95.0 GB</td>
+            <td>27.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">28.4%</td>
+            <td>17:13:59</td>
+        </tr>
+        <tr>
+            <td>13</td>
+            <td>nwchem</td>
+            <td>COMPLETED</td>
+            <td>24</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>116.0 GB</td>
+            <td>54.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">46.6%</td>
+            <td>21:42:32</td>
+        </tr>
+        <tr>
+            <td>14</td>
+            <td>gaussian</td>
+            <td>COMPLETED</td>
+            <td>27</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>128.0 GB</td>
+            <td>58.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">45.3%</td>
+            <td>16:46:55</td>
+        </tr>
+        <tr>
+            <td>15</td>
+            <td>nwchem</td>
+            <td>COMPLETED</td>
+            <td>14</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>93.0 GB</td>
+            <td>66.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">71.0%</td>
+            <td>17:44:14</td>
+        </tr>
+        <tr>
+            <td>16</td>
+            <td>python_ml</td>
+            <td>COMPLETED</td>
+            <td>29</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>58.0 GB</td>
+            <td>31.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">53.4%</td>
+            <td>07:40:07</td>
+        </tr>
+        <tr>
+            <td>17</td>
+            <td>gaussian</td>
+            <td>FAILED</td>
+            <td>29</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>60.0 GB</td>
+            <td>14.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">23.3%</td>
+            <td>05:48:12</td>
+        </tr>
+        <tr>
+            <td>18</td>
+            <td>gaussian</td>
+            <td>COMPLETED</td>
+            <td>19</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>93.0 GB</td>
+            <td>42.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">45.2%</td>
+            <td>21:17:42</td>
+        </tr>
+        <tr>
+            <td>19</td>
+            <td>gaussian</td>
+            <td>FAILED</td>
+            <td>4</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>66.0 GB</td>
+            <td>14.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">21.2%</td>
+            <td>16:52:13</td>
+        </tr>
+        <tr>
+            <td>20</td>
+            <td>nwchem</td>
+            <td>COMPLETED</td>
+            <td>21</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>40.0 GB</td>
+            <td>51.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">127.5%</td>
+            <td>23:54:20</td>
+        </tr>
+        <tr>
+            <td>21</td>
+            <td>gromacs</td>
+            <td>COMPLETED</td>
+            <td>16</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>125.0 GB</td>
+            <td>79.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">63.2%</td>
+            <td>15:25:03</td>
+        </tr>
+        <tr>
+            <td>22</td>
+            <td>gaussian</td>
+            <td>FAILED</td>
+            <td>12</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>109.0 GB</td>
+            <td>30.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">27.5%</td>
+            <td>05:00:20</td>
+        </tr>
+        <tr>
+            <td>23</td>
+            <td>python_ml</td>
+            <td>COMPLETED</td>
+            <td>12</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>85.0 GB</td>
+            <td>11.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">12.9%</td>
+            <td>08:11:18</td>
+        </tr>
+        <tr>
+            <td>24</td>
+            <td>nwchem</td>
+            <td>COMPLETED</td>
+            <td>18</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>103.0 GB</td>
+            <td>35.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">34.0%</td>
+            <td>16:05:46</td>
+        </tr>
+        <tr>
+            <td>25</td>
+            <td>gromacs</td>
+            <td>COMPLETED</td>
+            <td>20</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>60.0 GB</td>
+            <td>42.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">70.0%</td>
+            <td>22:29:25</td>
+        </tr>
+        <tr>
+            <td>26</td>
+            <td>gaussian</td>
+            <td>COMPLETED</td>
+            <td>23</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>104.0 GB</td>
+            <td>61.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">58.7%</td>
+            <td>13:21:32</td>
+        </tr>
+        <tr>
+            <td>27</td>
+            <td>python_ml</td>
+            <td>COMPLETED</td>
+            <td>24</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>103.0 GB</td>
+            <td>65.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">63.1%</td>
+            <td>13:31:42</td>
+        </tr>
+        <tr>
+            <td>28</td>
+            <td>python_ml</td>
+            <td>FAILED</td>
+            <td>22</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>87.0 GB</td>
+            <td>57.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">65.5%</td>
+            <td>17:14:34</td>
+        </tr>
+        <tr>
+            <td>29</td>
+            <td>python_ml</td>
+            <td>FAILED</td>
+            <td>16</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>41.0 GB</td>
+            <td>74.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">180.5%</td>
+            <td>21:37:34</td>
+        </tr>
+        <tr>
+            <td>30</td>
+            <td>nwchem</td>
+            <td>COMPLETED</td>
+            <td>27</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>62.0 GB</td>
+            <td>2.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">3.2%</td>
+            <td>15:51:33</td>
+        </tr>
+        <tr>
+            <td>31</td>
+            <td>gromacs</td>
+            <td>TIMEOUT</td>
+            <td>4</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>76.0 GB</td>
+            <td>40.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">52.6%</td>
+            <td>19:12:07</td>
+        </tr>
+        <tr>
+            <td>32</td>
+            <td>gromacs</td>
+            <td>COMPLETED</td>
+            <td>11</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>125.0 GB</td>
+            <td>38.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">30.4%</td>
+            <td>19:43:48</td>
+        </tr>
+        <tr>
+            <td>33</td>
+            <td>nwchem</td>
+            <td>TIMEOUT</td>
+            <td>12</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>54.0 GB</td>
+            <td>10.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">18.5%</td>
+            <td>08:31:54</td>
+        </tr>
+        <tr>
+            <td>34</td>
+            <td>gaussian</td>
+            <td>FAILED</td>
+            <td>20</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>72.0 GB</td>
+            <td>78.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">108.3%</td>
+            <td>07:07:28</td>
+        </tr>
+        <tr>
+            <td>35</td>
+            <td>nwchem</td>
+            <td>COMPLETED</td>
+            <td>31</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>67.0 GB</td>
+            <td>53.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">79.1%</td>
+            <td>14:02:39</td>
+        </tr>
+        <tr>
+            <td>36</td>
+            <td>gaussian</td>
+            <td>COMPLETED</td>
+            <td>17</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>57.0 GB</td>
+            <td>48.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">84.2%</td>
+            <td>18:25:56</td>
+        </tr>
+        <tr>
+            <td>37</td>
+            <td>gromacs</td>
+            <td>COMPLETED</td>
+            <td>23</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>98.0 GB</td>
+            <td>15.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">15.3%</td>
+            <td>19:23:55</td>
+        </tr>
+        <tr>
+            <td>38</td>
+            <td>gromacs</td>
+            <td>COMPLETED</td>
+            <td>14</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>76.0 GB</td>
+            <td>36.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">47.4%</td>
+            <td>23:03:03</td>
+        </tr>
+        <tr>
+            <td>39</td>
+            <td>python_ml</td>
+            <td>FAILED</td>
+            <td>18</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>124.0 GB</td>
+            <td>65.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">52.4%</td>
+            <td>04:46:09</td>
+        </tr>
+        <tr>
+            <td>40</td>
+            <td>gaussian</td>
+            <td>COMPLETED</td>
+            <td>14</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>40.0 GB</td>
+            <td>71.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">177.5%</td>
+            <td>13:28:59</td>
+        </tr>
+        <tr>
+            <td>41</td>
+            <td>gaussian</td>
+            <td>COMPLETED</td>
+            <td>20</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>118.0 GB</td>
+            <td>72.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">61.0%</td>
+            <td>19:25:00</td>
+        </tr>
+        <tr>
+            <td>42</td>
+            <td>python_ml</td>
+            <td>FAILED</td>
+            <td>15</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>73.0 GB</td>
+            <td>69.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">94.5%</td>
+            <td>18:56:25</td>
+        </tr>
+        <tr>
+            <td>43</td>
+            <td>nwchem</td>
+            <td>COMPLETED</td>
+            <td>5</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>73.0 GB</td>
+            <td>20.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">27.4%</td>
+            <td>00:35:51</td>
+        </tr>
+        <tr>
+            <td>44</td>
+            <td>python_ml</td>
+            <td>FAILED</td>
+            <td>14</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>21.0 GB</td>
+            <td>68.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">323.8%</td>
+            <td>05:01:51</td>
+        </tr>
+        <tr>
+            <td>45</td>
+            <td>gromacs</td>
+            <td>FAILED</td>
+            <td>6</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>45.0 GB</td>
+            <td>10.0 GB</td>
+            <td style="color:#e74c3c;font-weight:500">22.2%</td>
+            <td>16:47:48</td>
+        </tr>
+        <tr>
+            <td>46</td>
+            <td>python_ml</td>
+            <td>FAILED</td>
+            <td>18</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>71.0 GB</td>
+            <td>70.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">98.6%</td>
+            <td>22:43:01</td>
+        </tr>
+        <tr>
+            <td>47</td>
+            <td>nwchem</td>
+            <td>FAILED</td>
+            <td>14</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>46.0 GB</td>
+            <td>24.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">52.2%</td>
+            <td>18:50:09</td>
+        </tr>
+        <tr>
+            <td>48</td>
+            <td>gromacs</td>
+            <td>COMPLETED</td>
+            <td>32</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>122.0 GB</td>
+            <td>59.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">48.4%</td>
+            <td>08:02:47</td>
+        </tr>
+        <tr>
+            <td>49</td>
+            <td>nwchem</td>
+            <td>TIMEOUT</td>
+            <td>7</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>72.0 GB</td>
+            <td>37.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">51.4%</td>
+            <td>18:40:30</td>
+        </tr>
+        <tr>
+            <td>50</td>
+            <td>gaussian</td>
+            <td>COMPLETED</td>
+            <td>28</td>
+            <td style="color:#e74c3c;font-weight:500">0%</td>
+            <td>84.0 GB</td>
+            <td>30.0 GB</td>
+            <td style="color:#27ae60;font-weight:500">35.7%</td>
+            <td>03:05:35</td>
+        </tr></tbody>
+</table>
+</body>
+</html>
