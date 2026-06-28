@@ -25,7 +25,8 @@ Open the report:
 
 ## Demo
 
-Generate sample data and test locally:
+Generate realistic simulated data (respecting sacct invariants: CPUTime = Elapsed x NCPUs,
+TotalCPU <= CPUTime, MaxRSS <= ReqMem) and test locally:
 
     python3 generate_sample_data.py
     python3 analyzer.py sample_sacct.csv

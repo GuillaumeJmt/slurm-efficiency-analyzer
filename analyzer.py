@@ -16,7 +16,7 @@ def parse_memory(mem_str):
     mem_str = mem_str.strip()
     if not mem_str or mem_str == "0":
         return 0.0
-    match = re.match(r"([\d.]+)([KMGT]?)n?", mem_str)
+    match = re.match(r"([\d.]+)([KMGT]?)[nc]?", mem_str)
     if not match:
         return 0.0
     value = float(match.group(1))
@@ -36,7 +36,7 @@ def parse_time_to_seconds(time_str):
             return int(days)*86400 + int(parts[0])*3600 + int(parts[1])*60 + int(parts[2])
         parts = time_str.split(":")
         return int(parts[0])*3600 + int(parts[1])*60 + int(parts[2])
-    except:
+    except (ValueError, IndexError):
         return 0
 
 def analyze(filepath):
@@ -47,11 +47,16 @@ def analyze(filepath):
         for row in reader:
             cpu_time = parse_time_to_seconds(row.get("CPUTime", "0"))
             total_cpu = parse_time_to_seconds(row.get("TotalCPU", "0"))
-            req_mem = parse_memory(row.get("ReqMem", "0"))
+            req_mem_raw = row.get("ReqMem", "0")
+            req_mem = parse_memory(req_mem_raw)
+            ncpus = int(row.get("NCPUs", "1") or 1)
+            # ReqMem suffix 'c' = per-CPU; 'n' or none = per-node total
+            if req_mem_raw.strip().endswith("c"):
+                req_mem *= ncpus
             max_rss = parse_memory(row.get("MaxRSS", "0"))
 
-            cpu_eff = (total_cpu / cpu_time * 100) if cpu_time > 0 else 0
-            mem_eff = (max_rss / req_mem * 100) if req_mem > 0 else 0
+            cpu_eff = min(total_cpu / cpu_time * 100, 100.0) if cpu_time > 0 else 0
+            mem_eff = min(max_rss / req_mem * 100, 100.0) if req_mem > 0 else 0
 
             jobs.append({
                 "JobID": row.get("JobID", ""),
