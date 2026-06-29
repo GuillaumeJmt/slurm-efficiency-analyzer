@@ -1,4 +1,5 @@
 """
+*** SYNTHETIC / DEMO ONLY - not real cluster data. ***
 Generate realistic simulated sacct data for testing.
 Values respect sacct invariants:
   - CPUTime = Elapsed * NCPUs
